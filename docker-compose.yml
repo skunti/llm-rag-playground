@@ -1,0 +1,16 @@
+version: "3.9"
+services:
+  rag:
+    image: llm-rag:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      platforms:
+        - linux/arm64
+    platform: linux/arm64
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/root/.cache/huggingface
+      - ./index:/data/index
+    container_name: llm-rag
